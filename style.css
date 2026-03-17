@@ -1,0 +1,188 @@
+body {
+  margin: 0;
+  padding: 50px;
+  background-color: #1066B2;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  color: black;
+  text-align: center;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+.note-container {
+  position: relative;
+  margin: 0 auto 30px auto;
+  background-color: #A6D0F7;
+  width: 80%;
+  max-width: 480px;
+  min-height: 150px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  box-shadow: 0 0 20px #FF8FE8;
+  font-size: 1.3rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.note-container.visible {
+  opacity: 1;
+}
+
+/* Pictures container below note */
+.pictures-container {
+  margin: 20px auto 30px auto;
+  width: 80%;
+  max-width: 600px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Style each picture */
+.pictures-container img {
+  width: 150px;       /* doubled size compared to earlier ~75px */
+  height: auto;
+  border: 5px solid #A6D0F7;
+  border-radius: 20px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+/* Slight zoom on hover */
+.pictures-container img:hover {
+  transform: scale(1.1);
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  background-color: #A6D0F7;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 30px;
+  margin: 0 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  background-color: #1066B2;
+  color: white;
+}
+
+/* Floating hearts/confetti */
+#floating-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1000;
+}
+
+.floating-heart {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: red;
+  transform: rotate(-45deg);
+  opacity: 0.8;
+  animation-fill-mode: forwards;
+}
+
+.floating-heart::before,
+.floating-heart::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: red;
+  border-radius: 50%;
+}
+
+.floating-heart::before {
+  top: -7.5px;
+  left: 0;
+}
+
+.floating-heart::after {
+  top: 0;
+  left: 7.5px;
+}
+
+@keyframes floatUpNote {
+  0% { transform: translateY(0) rotate(-45deg); opacity: 0.8; }
+  100% { transform: translateY(-300px) rotate(-45deg); opacity: 0; }
+}
+
+.emoji-reactions {
+  margin-top: 10px;
+}
+
+.emoji {
+  font-size: 1.5rem;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.emoji:hover {
+  transform: scale(1.3);
+}
+
+/* Mini Game */
+#mini-game {
+  margin-top: 40px;
+  text-align: center;
+}
+
+#game-container {
+  position: relative;
+  width: 80%;
+  max-width: 600px;
+  height: 300px;
+  margin: 20px auto;
+  background-color: #A6D0F7;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #FF8FE8;
+}
+
+.game-heart {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: red;
+  transform: rotate(-45deg);
+  cursor: pointer;
+}
+
+.game-heart::before,
+.game-heart::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: red;
+  border-radius: 50%;
+}
+
+.game-heart::before { top: -12.5px; left: 0; }
+.game-heart::after { top: 0; left: 12.5px; }

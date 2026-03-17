@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>In Case You Need A Reminder </title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<body>
+<!-- Confetti / floating hearts container -->
+<div id="floating-container"></div>
+  <h1> In Case You Need A Reminder </h1>
+
+  <div class="note-container">
+    <p id="note-text">Click the button to see your love note!</p> 
+<button id="share-btn"> Share</button>
+  </div>
+<button id="generate-card">Generate Love Card 💌</button>
+
+<div class="emoji-reactions">
+  <span class="emoji">😍</span>
+  <span class="emoji">😂</span>
+  <span class="emoji">💖</span>
+</div>
+
+<div class="pictures-container">
+  <img src="8FFE0D2F-01A8-48B8-A1C3-B75D78AA8E9A.JPG" alt="Cute photo 1" data-images="IMG_0494.JPG,IMG_1214.jpg,IMG_1808.JPG" data-index="0" />
+  <img src="2997E711-F8E5-4A10-B0DB-4C494C212443.JPG" alt="Cute photo 2" data-images="IMG_0706.JPG,IMG_1310.JPG,IMG_7145.JPG" data-index="0" />
+  <img src="32923AC3-4688-4B5A-9E9D-5C8931AABD0A (1).JPG" alt="Cute photo 3" data-images="45C91378-0D14-494A-ABBF-C334378A3CF4.JPG,2997E711-F8E5-4A10-B0DB-4C494C212443.JPG,WIN_20250816_17_45_46_Pro.JPG" data-index="0" />
+</div>
+
+
+  <div class="buttons">
+    <button onclick="showNote()">Show Me a Note</button>
+    <button onclick="toggleMusic()">Play/Pause Music</button>
+  </div>
+
+<div id="mini-game">
+  <h2>💘 Catch the Hearts! 💘</h2>
+  <p>Score: <span id="score">0</span></p>
+  <button id="start-game">Start Game</button>
+  <div id="game-container"></div>
+</div>
+  <audio id="letithappen.mp3" src="letithappen.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
